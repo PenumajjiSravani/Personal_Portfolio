@@ -69,6 +69,7 @@ export const ScrollNavbar = () => {
         <button
           onClick={() => scrollToSection("home")}
           className="text-lg font-black tracking-tight cursor-pointer"
+          suppressHydrationWarning
         >
           <span className="text-[#FEFBED]">Penumajji Sravani</span>
         </button>
@@ -82,6 +83,7 @@ export const ScrollNavbar = () => {
               className={`text-sm font-semibold transition-colors relative ${
                 activeSection === link.id ? "text-[#FEFBED]" : "text-[#D0C8B3] hover:text-[#FEFBED]"
               }`}
+              suppressHydrationWarning
             >
               {link.name}
               {activeSection === link.id && (
@@ -100,6 +102,7 @@ export const ScrollNavbar = () => {
             onClick={toggleDarkMode}
             className="p-2.5 rounded-lg bg-[#7A6E57] border-2 border-[#99917A] hover:border-[#D0C8B3] transition-all"
             aria-label="Toggle Theme"
+            suppressHydrationWarning
           >
             {isDark ? (
               <Sun size={20} className="text-[#FEFBED]" />
@@ -115,6 +118,7 @@ export const ScrollNavbar = () => {
             onClick={toggleDarkMode}
             className="p-2 rounded-lg bg-[#7A6E57] border-2 border-[#99917A] transition-all"
             aria-label="Toggle Theme"
+            suppressHydrationWarning
           >
             {isDark ? <Sun size={20} className="text-[#FEFBED]" /> : <Moon size={20} className="text-[#FEFBED]" />}
           </button>
@@ -122,6 +126,7 @@ export const ScrollNavbar = () => {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2 rounded-lg bg-[#7A6E57] border-2 border-[#99917A] transition-all"
             aria-label="Toggle Menu"
+            suppressHydrationWarning
           >
             {isMobileMenuOpen ? <X size={24} className="text-[#FEFBED]" /> : <Menu size={24} className="text-[#FEFBED]" />}
           </button>
@@ -145,6 +150,7 @@ export const ScrollNavbar = () => {
                   className={`block w-full text-left text-sm font-semibold transition-colors ${
                     activeSection === link.id ? "text-[#FEFBED]" : "text-[#D0C8B3] hover:text-[#FEFBED]"
                   }`}
+                  suppressHydrationWarning
                 >
                   {link.name}
                 </button>

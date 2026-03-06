@@ -146,6 +146,7 @@ export const AchievementsSection = () => {
                       <button
                         onClick={() => setActiveCertificate(achievement.id)}
                         className="mt-4 w-full px-4 py-3 bg-[#502919] text-[#FEFBED] font-bold rounded-xl hover:bg-[#604833] transition-colors flex items-center justify-center gap-2 border-2 border-[#502919] hover:border-[#604833]"
+                        suppressHydrationWarning
                       >
                         <Award className="w-4 h-4" />
                         View Certificate
@@ -179,6 +180,7 @@ export const AchievementsSection = () => {
                 <button
                   onClick={() => setActiveCertificate(null)}
                   className="absolute top-4 right-4 z-10 p-2 bg-[#502919] text-[#FEFBED] rounded-full hover:bg-[#604833] transition-colors"
+                  suppressHydrationWarning
                 >
                   <X className="w-6 h-6" />
                 </button>
