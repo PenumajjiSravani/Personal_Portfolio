@@ -20,6 +20,7 @@ const ThemeToggle = () => {
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       className="p-2.5 rounded-lg hover:bg-muted transition-all"
       aria-label="Toggle Theme"
+      suppressHydrationWarning
     >
       {theme === "dark" ? <Sun size={20} className="text-primary" /> : <Moon size={20} className="text-primary" />}
     </button>
@@ -76,6 +77,7 @@ export const Navbar = () => {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2 rounded-lg hover:bg-muted transition-all"
             aria-label="Toggle Menu"
+            suppressHydrationWarning
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
