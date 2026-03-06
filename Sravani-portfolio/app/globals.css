@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: #ffffff;
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: #ffffff;
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+}
+
+:root {
+  --background: #FEFBED;
+  --foreground: #604833;
+  --primary: #502919;
+  --secondary: #7A6E57;
+  --accent: #99917A;
+  --muted: #D0C8B3;
+  --muted-foreground: #7A6E57;
+  --border: #7A6E57;
+  --section-bg: #D0C8B3;
+  --card-bg: #99917A;
+  --navbar-bg: #502919;
+}
+
+[data-theme='dark'] {
+  --background: #502919;
+  --foreground: #FEFBED;
+  --primary: #D0C8B3;
+  --secondary: #99917A;
+  --accent: #7A6E57;
+  --muted: #604833;
+  --muted-foreground: #99917A;
+  --border: #7A6E57;
+  --section-bg: #604833;
+  --card-bg: #7A6E57;
+  --navbar-bg: #502919;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-300;
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair), serif;
+    font-weight: 700;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/90 backdrop-blur-sm border border-border shadow-lg;
+  }
+
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border-2 border-border bg-background transition-all duration-300 hover:border-primary hover:shadow-xl;
+  }
+
+  .text-accent {
+    @apply text-primary;
+  }
+
+  .gradient-text {
+    @apply text-primary;
+  }
+
+  .card-modern {
+    @apply bg-white border-2 border-border rounded-2xl p-6 transition-all duration-300 hover:border-primary hover:shadow-lg;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-15px) translateX(10px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.6s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/50;
+}
+
+/* Selection */
+::selection {
+  @apply bg-primary/30 text-foreground;
+}
+
+::-moz-selection {
+  @apply bg-primary/30 text-foreground;
+}
