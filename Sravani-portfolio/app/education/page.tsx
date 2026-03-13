@@ -26,10 +26,10 @@ export default function EducationPage() {
                   <div className="h-px w-8 bg-primary" />
                   <span className="text-xs font-bold tracking-widest text-primary">EDUCATION</span>
                 </div>
-                <h1 className="text-5xl md:text-6xl font-black leading-tight">
+                <h1 className="text-5xl md:text-6xl font-serif font-bold leading-tight text-foreground">
                   Academic
                   <br />
-                  <span className="text-primary italic">Journey</span>
+                  <span className="gradient-text">Journey</span>
                 </h1>
               </motion.div>
 
@@ -105,7 +105,7 @@ export default function EducationPage() {
 
                 {/* Content */}
                 <div className="space-y-3">
-                  <h2 className="text-3xl md:text-4xl font-bold italic leading-tight">
+                  <h2 className="text-3xl md:text-4xl font-serif font-bold leading-tight text-foreground">
                     Bachelor of Technology
                   </h2>
                   <p className="text-lg text-primary font-semibold">
@@ -168,7 +168,7 @@ export default function EducationPage() {
 
                   {/* Content */}
                   <div className="space-y-2">
-                    <h3 className="text-xl font-bold italic">
+                    <h3 className="text-xl font-serif font-bold text-foreground">
                       Higher Secondary (12th)
                     </h3>
                     <p className="text-base text-primary font-semibold">
@@ -210,7 +210,7 @@ export default function EducationPage() {
 
                   {/* Content */}
                   <div className="space-y-2">
-                    <h3 className="text-xl font-bold italic">
+                    <h3 className="text-xl font-serif font-bold text-foreground">
                       Secondary Education (10th)
                     </h3>
                     <p className="text-base text-primary font-semibold">

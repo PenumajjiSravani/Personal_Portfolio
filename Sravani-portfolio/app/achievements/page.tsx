@@ -94,13 +94,12 @@ export default function AchievementsPage() {
             </motion.div>
 
             <motion.h1
-              className="mb-6 text-center font-serif text-5xl font-bold leading-[0.9] text-[hsl(var(--foreground))] md:text-7xl"
+              className="mb-6 text-center font-serif text-5xl font-bold leading-[0.9] text-foreground md:text-7xl"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              Achieve
-              <span className="text-[hsl(var(--primary))] italic">ments</span>
+              Achieve<span className="gradient-text">ments</span>
             </motion.h1>
 
             <motion.div

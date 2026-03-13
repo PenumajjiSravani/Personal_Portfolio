@@ -77,8 +77,8 @@ export default function SkillsPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h1 className="text-5xl md:text-6xl font-black mb-4">
-              Technical Expertise
+            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4 text-foreground">
+              Technical <span className="gradient-text">Expertise</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Proficient in modern technologies and frameworks for building robust applications
