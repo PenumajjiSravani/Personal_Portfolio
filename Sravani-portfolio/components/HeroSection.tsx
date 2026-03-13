@@ -17,9 +17,9 @@ export const HeroSection = () => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full text-green-500 text-[10px] font-black tracking-widest mb-10"
+            className="mb-10 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-[10px] font-black tracking-widest text-primary"
           >
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+            <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
             OPEN FOR INTERNSHIP OPPORTUNITIES
           </motion.div>
 
@@ -63,14 +63,14 @@ export const HeroSection = () => {
               </p>
 
               <div className="flex flex-wrap gap-4 items-center">
-                <a href="mailto:contact@example.com" className="px-10 py-4 bg-primary text-white font-black rounded-full hover:scale-105 transition-all flex items-center gap-2 shadow-lg shadow-primary/20 hover:shadow-primary/30">
+                <a href="#contact" className="flex items-center gap-2 rounded-full bg-primary px-10 py-4 font-black text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-105 hover:shadow-primary/30">
                   <Mail size={18} /> GET IN TOUCH
                 </a>
                 <div className="flex gap-3">
-                  <a href="#" className="p-4 glass rounded-full hover:scale-105 transition-all border border-border hover:border-primary/50 shadow-md">
+                  <a href="https://www.linkedin.com/in/penumajjisravani" target="_blank" rel="noopener noreferrer" className="p-4 glass rounded-full hover:scale-105 transition-all border border-border hover:border-primary/50 shadow-md">
                     <Linkedin size={20} className="text-foreground" />
                   </a>
-                  <a href="#" className="p-4 glass rounded-full hover:scale-105 transition-all border border-border hover:border-primary/50 shadow-md">
+                  <a href="https://github.com/PenumajjiSravani" target="_blank" rel="noopener noreferrer" className="p-4 glass rounded-full hover:scale-105 transition-all border border-border hover:border-primary/50 shadow-md">
                     <Github size={20} className="text-foreground" />
                   </a>
                 </div>
