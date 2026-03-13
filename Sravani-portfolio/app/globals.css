@@ -21,8 +21,8 @@
 
   --color-border: hsl(var(--border));
 
-  --font-sans: var(--font-roboto);
-  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-lora);
 }
 
 :root {
@@ -48,12 +48,12 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--font-roboto), sans-serif;
+    font-family: var(--font-montserrat), sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-playfair), serif;
-    font-weight: 500;
+    font-family: var(--font-lora), serif;
+    font-weight: 600;
   }
 
   * {

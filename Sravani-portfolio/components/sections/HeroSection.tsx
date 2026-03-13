@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Code2, Smartphone, Database } from "lucide-react";
+import Image from "next/image";
 
 export const HeroSection = () => {
   const features = [
@@ -126,41 +127,24 @@ export const HeroSection = () => {
 
           {/* Right Side - Feature Cards */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="relative"
+            className="relative flex justify-center lg:justify-end"
           >
-            <div className="grid grid-cols-1 gap-6">
-              {features.map((feature, index) => {
-                const Icon = feature.icon;
-                return (
-                  <motion.div
-                    key={feature.title}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 + index * 0.1, duration: 0.6 }}
-                    whileHover={{ scale: 1.02, y: -5 }}
-                    className={`group cursor-pointer rounded-2xl border bg-card p-6 shadow-sm transition-all hover:shadow-lg ${feature.borderColor}`}
-                  >
-                    <div className="flex items-start gap-4">
-                      <div
-                        className={`p-3 rounded-xl ${feature.bgColor} border-2 ${feature.borderColor} shrink-0`}
-                      >
-                        <Icon className={`w-6 h-6 ${feature.iconColor}`} />
-                      </div>
-                      <div>
-                        <h3 className="mb-2 text-xl font-semibold text-foreground transition-colors group-hover:text-primary">
-                          {feature.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-muted-foreground">
-                          {feature.description}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[450px] lg:h-[450px]">
+              {/* Image Container */}
+              <div className="absolute inset-0 rounded-full border-4 border-card overflow-hidden shadow-2xl bg-card">
+                <Image
+                  src="/profile.png"
+                  alt="Penumajji Sravani"
+                  fill
+                  className="object-cover"
+                  style={{ objectPosition: 'center 15%' }}
+                  priority
+                  unoptimized
+                />
+              </div>
             </div>
           </motion.div>
         </div>

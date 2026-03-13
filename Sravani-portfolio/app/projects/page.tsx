@@ -71,8 +71,8 @@ export default function ProjectsPage() {
         "Club analytics dashboard",
       ],
       techStack: ["Flutter", "Firebase", "Dart", "QR Scanner", "Cloud Firestore"],
-      link: "#",
-      github: "#",
+      link: "https://github.com/PenumajjiSravani/club-x",
+      github: "https://github.com/PenumajjiSravani/club-x",
     },
     {
       id: 2,
@@ -88,8 +88,8 @@ export default function ProjectsPage() {
         "Analytics and reporting dashboard",
       ],
       techStack: ["Next.js", "TypeScript", "Node.js", "MongoDB", "REST API"],
-      link: "#",
-      github: "#",
+      link: "https://tta-urban.vercel.app/",
+      github: "https://github.com/PenumajjiSravani/tta-urban",
     },
   ];
 
@@ -106,16 +106,9 @@ export default function ProjectsPage() {
     <div className="min-h-screen">
       <Navbar />
 
-      {/* Main Section with Grid Background */}
+      {/* Main Section with Clean Background */}
       <main 
         className="pt-32 pb-20 px-4 md:px-6 relative"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
-            linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px)
-          `,
-          backgroundSize: '40px 40px'
-        }}
       >
         <div className="max-w-7xl mx-auto">
           {/* Header Section */}
@@ -139,10 +132,10 @@ export default function ProjectsPage() {
             
             {/* Title */}
             <div className="mb-6">
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight">
+              <h1 className="text-6xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight text-foreground">
                 Featured
               </h1>
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-light italic tracking-tight text-primary">
+              <h1 className="text-6xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight gradient-text">
                 Projects
               </h1>
             </div>
@@ -240,7 +233,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
         initial={{ opacity: 0.2 }}
         animate={{ opacity: isHovered ? 0.6 : 0.2 }}
         transition={{ duration: 0.3 }}
-        className="absolute top-0 left-1/2 -translate-x-1/2 text-[12rem] md:text-[16rem] lg:text-[20rem] font-black text-foreground/5 pointer-events-none select-none z-0"
+        className="absolute top-0 left-1/2 -translate-x-1/2 text-[12rem] md:text-[16rem] lg:text-[20rem] font-serif font-bold text-foreground/5 pointer-events-none select-none z-0"
         style={{ lineHeight: 1 }}
       >
         {String(project.id).padStart(2, '0')}
@@ -273,7 +266,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
 
           {/* Title with Animated Underline */}
           <div className="relative inline-block">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-2">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-2 text-foreground">
               {project.title}
             </h2>
             <motion.div
@@ -310,6 +303,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
           <div className="flex gap-4 pt-4">
             <motion.a
               href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-bold rounded-xl hover:shadow-lg transition-all"
@@ -325,6 +320,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
             
             <motion.a
               href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.95 }}
               className="inline-flex items-center justify-center w-12 h-12 border-2 border-border rounded-xl hover:border-primary transition-all"
