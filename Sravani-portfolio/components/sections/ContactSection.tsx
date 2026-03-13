@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Linkedin, Github, Instagram, Send } from "lucide-react";
+import { Linkedin, Github, Send } from "lucide-react";
 import { useState } from "react";
 
 export const ContactSection = () => {
@@ -32,31 +32,23 @@ export const ContactSection = () => {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://linkedin.com",
-      bgColor: "bg-[#D0C8B3]",
-      borderColor: "border-[#7A6E57]",
-      iconColor: "text-[#502919]",
+      href: "https://www.linkedin.com/in/penumajjisravani",
+      bgColor: "bg-secondary",
+      borderColor: "border-border",
+      iconColor: "text-primary",
     },
     {
       icon: Github,
       label: "GitHub",
-      href: "https://github.com",
-      bgColor: "bg-[#99917A]",
-      borderColor: "border-[#7A6E57]",
-      iconColor: "text-[#FEFBED]",
-    },
-    {
-      icon: Instagram,
-      label: "Instagram",
-      href: "https://instagram.com",
-      bgColor: "bg-[#7A6E57]",
-      borderColor: "border-[#604833]",
-      iconColor: "text-[#FEFBED]",
+      href: "https://github.com/PenumajjiSravani",
+      bgColor: "bg-card",
+      borderColor: "border-border",
+      iconColor: "text-foreground",
     },
   ];
 
   return (
-    <section id="contact" className="py-20 px-6 bg-[#FEFBED]">
+    <section id="contact" className="bg-background px-6 py-20">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -66,10 +58,10 @@ export const ContactSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-4 text-[#604833]">
-            Get In <span className="text-[#502919]">Touch</span>
+          <h2 className="mb-4 text-4xl font-serif tracking-tight text-foreground md:text-5xl">
+            Get In <span className="gradient-text">Touch</span>
           </h2>
-          <p className="text-[#7A6E57] text-lg max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
             Have a project in mind? Let&apos;s work together to create something
             amazing!
           </p>
@@ -81,14 +73,14 @@ export const ContactSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="p-8 md:p-12 rounded-3xl bg-[#D0C8B3] border-2 border-[#7A6E57] shadow-lg mb-12"
+          className="mb-12 rounded-3xl border border-border bg-secondary p-8 shadow-sm md:p-12"
         >
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Name Field */}
             <div>
               <label
                 htmlFor="name"
-                className="block text-sm font-bold mb-2 text-[#604833]"
+                className="mb-2 block text-sm font-semibold text-foreground"
               >
                 Name
               </label>
@@ -100,7 +92,7 @@ export const ContactSection = () => {
                 onChange={handleChange}
                 required
                 suppressHydrationWarning
-                className="w-full px-6 py-4 rounded-xl bg-white border-2 border-[#7A6E57] focus:border-[#502919] focus:outline-none transition-colors text-[#604833]"
+                className="w-full rounded-xl border border-border bg-card px-6 py-4 text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                 placeholder="Your name"
               />
             </div>
@@ -109,7 +101,7 @@ export const ContactSection = () => {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-bold mb-2 text-[#604833]"
+                className="mb-2 block text-sm font-semibold text-foreground"
               >
                 Email
               </label>
@@ -121,7 +113,7 @@ export const ContactSection = () => {
                 onChange={handleChange}
                 required
                 suppressHydrationWarning
-                className="w-full px-6 py-4 rounded-xl bg-white border-2 border-[#7A6E57] focus:border-[#502919] focus:outline-none transition-colors text-[#604833]"
+                className="w-full rounded-xl border border-border bg-card px-6 py-4 text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                 placeholder="your.email@example.com"
               />
             </div>
@@ -130,7 +122,7 @@ export const ContactSection = () => {
             <div>
               <label
                 htmlFor="message"
-                className="block text-sm font-bold mb-2 text-[#604833]"
+                className="mb-2 block text-sm font-semibold text-foreground"
               >
                 Message
               </label>
@@ -142,7 +134,7 @@ export const ContactSection = () => {
                 required
                 suppressHydrationWarning
                 rows={6}
-                className="w-full px-6 py-4 rounded-xl bg-white border-2 border-[#7A6E57] focus:border-[#502919] focus:outline-none transition-colors resize-none text-[#604833]"
+                className="w-full resize-none rounded-xl border border-border bg-card px-6 py-4 text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                 placeholder="Tell me about your project..."
               />
             </div>
@@ -153,7 +145,7 @@ export const ContactSection = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               suppressHydrationWarning
-              className="w-full px-10 py-4 bg-[#502919] text-white font-black rounded-full hover:shadow-xl shadow-lg transition-all flex items-center justify-center gap-2 border-2 border-[#502919]"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-primary bg-primary px-10 py-4 font-semibold text-primary-foreground shadow-lg transition-all hover:shadow-xl"
             >
               <Send size={18} />
               Send Message
@@ -169,7 +161,7 @@ export const ContactSection = () => {
           transition={{ delay: 0.2, duration: 0.6 }}
           className="text-center"
         >
-          <p className="text-[#7A6E57] mb-6 text-lg">Or connect with me on</p>
+          <p className="mb-6 text-lg text-muted-foreground">Or connect with me on</p>
           <div className="flex items-center justify-center gap-4">
             {socialLinks.map((social) => {
               const Icon = social.icon;
@@ -181,7 +173,7 @@ export const ContactSection = () => {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, y: -5 }}
                   whileTap={{ scale: 0.9 }}
-                  className={`p-4 rounded-full ${social.bgColor} border-2 ${social.borderColor} hover:shadow-lg transition-all`}
+                  className={`rounded-full border p-4 transition-all hover:shadow-lg ${social.bgColor} ${social.borderColor}`}
                   aria-label={social.label}
                 >
                   <Icon size={24} className={social.iconColor} />

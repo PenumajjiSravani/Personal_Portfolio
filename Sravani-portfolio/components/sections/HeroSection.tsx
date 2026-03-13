@@ -9,32 +9,32 @@ export const HeroSection = () => {
       icon: Code2,
       title: "Full-Stack Development",
       description: "Building scalable web applications with modern frameworks",
-      bgColor: "bg-[#D0C8B3]",
-      iconColor: "text-[#502919]",
-      borderColor: "border-[#7A6E57]",
+      bgColor: "bg-secondary",
+      iconColor: "text-primary",
+      borderColor: "border-border",
     },
     {
       icon: Smartphone,
       title: "Mobile Apps",
       description: "Creating cross-platform applications with Flutter",
-      bgColor: "bg-[#99917A]",
-      iconColor: "text-[#FEFBED]",
-      borderColor: "border-[#7A6E57]",
+      bgColor: "bg-primary/10",
+      iconColor: "text-primary",
+      borderColor: "border-border",
     },
     {
       icon: Database,
       title: "Backend Systems",
       description: "Designing APIs and database architectures",
-      bgColor: "bg-[#7A6E57]",
-      iconColor: "text-[#FEFBED]",
-      borderColor: "border-[#604833]",
+      bgColor: "bg-accent/15",
+      iconColor: "text-foreground",
+      borderColor: "border-border",
     },
   ];
 
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center px-6 pt-24 pb-20 bg-[#FEFBED]"
+      className="min-h-screen flex items-center justify-center bg-background px-6 pb-20 pt-28"
     >
       <div className="max-w-7xl w-full mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -49,9 +49,9 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#D0C8B3] border-2 border-[#7A6E57] rounded-full text-[#604833] text-xs font-black tracking-widest mb-8"
+              className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-5 py-2.5 text-xs font-bold tracking-widest text-muted-foreground"
             >
-              <div className="w-2 h-2 bg-[#502919] rounded-full animate-pulse" />
+              <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
               OPEN FOR INTERNSHIP OPPORTUNITIES
             </motion.div>
 
@@ -60,10 +60,10 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-6xl sm:text-7xl lg:text-8xl font-black mb-6 tracking-tighter leading-[0.9] text-[#604833]"
+              className="mb-6 font-serif text-6xl leading-[0.9] tracking-tight text-foreground sm:text-7xl lg:text-8xl"
             >
               Penumajji <br />
-              <span className="text-[#502919]">Sravani</span>
+              <span className="gradient-text">Sravani</span>
             </motion.h1>
 
             {/* Subheading */}
@@ -71,11 +71,11 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-xl sm:text-2xl text-[#7A6E57] max-w-xl leading-relaxed font-medium mb-10"
+              className="mb-10 max-w-xl text-xl font-medium leading-relaxed text-muted-foreground sm:text-2xl"
             >
               Full-Stack & Mobile Developer specializing in{" "}
-              <span className="text-[#502919] font-bold">MERN</span> and{" "}
-              <span className="text-[#604833] font-bold">Flutter</span>. Crafting
+              <span className="font-semibold text-primary">MERN</span> and{" "}
+              <span className="font-semibold text-foreground">Flutter</span>. Crafting
               seamless digital experiences.
             </motion.p>
 
@@ -90,7 +90,7 @@ export const HeroSection = () => {
                 href="#contact"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-10 py-4 bg-[#502919] text-white font-black rounded-full hover:shadow-xl shadow-lg transition-all flex items-center gap-2 border-2 border-[#502919]"
+                className="flex items-center gap-2 rounded-full border border-primary bg-primary px-10 py-4 text-sm font-semibold text-primary-foreground shadow-lg transition-all hover:shadow-xl"
                 onClick={(e) => {
                   e.preventDefault();
                   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -101,24 +101,24 @@ export const HeroSection = () => {
 
               <div className="flex gap-3">
                 <motion.a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/penumajjisravani"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  className="p-4 bg-white rounded-full hover:border-[#502919] transition-all border-2 border-[#7A6E57] shadow-md"
+                  className="rounded-full border border-border bg-card p-4 shadow-sm transition-all hover:border-primary/60"
                 >
-                  <Linkedin size={20} className="text-[#502919]" />
+                  <Linkedin size={20} className="text-primary" />
                 </motion.a>
                 <motion.a
-                  href="https://github.com"
+                  href="https://github.com/PenumajjiSravani"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  className="p-4 bg-white rounded-full hover:border-[#604833] transition-all border-2 border-[#7A6E57] shadow-md"
+                  className="rounded-full border border-border bg-card p-4 shadow-sm transition-all hover:border-primary/60"
                 >
-                  <Github size={20} className="text-[#604833]" />
+                  <Github size={20} className="text-foreground" />
                 </motion.a>
               </div>
             </motion.div>
@@ -141,7 +141,7 @@ export const HeroSection = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + index * 0.1, duration: 0.6 }}
                     whileHover={{ scale: 1.02, y: -5 }}
-                    className={`p-6 rounded-2xl bg-white border-2 ${feature.borderColor} shadow-md hover:shadow-xl transition-all group cursor-pointer`}
+                    className={`group cursor-pointer rounded-2xl border bg-card p-6 shadow-sm transition-all hover:shadow-lg ${feature.borderColor}`}
                   >
                     <div className="flex items-start gap-4">
                       <div
@@ -150,10 +150,10 @@ export const HeroSection = () => {
                         <Icon className={`w-6 h-6 ${feature.iconColor}`} />
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold mb-2 text-[#604833] group-hover:text-[#502919] transition-colors">
+                        <h3 className="mb-2 text-xl font-semibold text-foreground transition-colors group-hover:text-primary">
                           {feature.title}
                         </h3>
-                        <p className="text-[#7A6E57] text-sm leading-relaxed">
+                        <p className="text-sm leading-relaxed text-muted-foreground">
                           {feature.description}
                         </p>
                       </div>

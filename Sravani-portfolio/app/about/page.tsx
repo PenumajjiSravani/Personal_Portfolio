@@ -1,253 +1,162 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Music, Palette, Code2, Heart, Sparkles, GraduationCap } from "lucide-react";
+import { GraduationCap, Code2, Heart, Sparkles, Target } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
-import { Background } from "@/components/Background";
-import { Footer } from "@/components/Footer";
+import Image from "next/image";
 
 export default function AboutPage() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
-
-  const passions = [
-    {
-      icon: Music,
-      title: "Classical Arts",
-      description: "Trained in classical dance and music, bringing rhythm to my logic. I believe creativity flows through every beat and movement.",
-      gradient: "from-purple-500 to-pink-500",
-    },
-    {
-      icon: Palette,
-      title: "Visual Aesthetics",
-      description: "Deeply passionate about UI design and creating visually stunning experiences that users love to interact with.",
-      gradient: "from-blue-500 to-cyan-500",
-    },
-    {
-      icon: Code2,
-      title: "Problem Solving",
-      description: "Enthusiastic about solving complex problems with elegant code solutions. Every challenge is an opportunity to learn.",
-      gradient: "from-green-500 to-emerald-500",
-    },
-    {
-      icon: Heart,
-      title: "User Experience",
-      description: "Committed to crafting seamless experiences that put users first. Design is not just how it looks, but how it works.",
-      gradient: "from-red-500 to-orange-500",
-    },
-  ];
-
-  const journey = [
-    {
-      icon: GraduationCap,
-      title: "Education",
-      description: "Currently pursuing my degree with a focus on full-stack development and mobile technologies.",
-      year: "2023 - Present",
-    },
-    {
-      icon: Code2,
-      title: "Development Journey",
-      description: "Started with web development, expanded to mobile apps with Flutter, and now building full-stack applications.",
-      year: "2023",
-    },
-    {
-      icon: Sparkles,
-      title: "Hackathons & Projects",
-      description: "Won multiple hackathons and built real-world applications that solve genuine problems.",
-      year: "2025 - 2026",
-    },
-  ];
 
   return (
-    <div className="min-h-screen">
+    <div className="h-screen overflow-hidden flex flex-col">
       <Navbar />
-      <Background />
 
-      <main className="pt-32 pb-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Header Section */}
-          <motion.div
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-20"
-          >
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full mb-6"
-            >
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-bold text-primary">ABOUT ME</span>
-            </motion.div>
-            
-            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight">
-              Know More <br />
-              <span className="gradient-text">About Me</span>
-            </h1>
-            
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              A passionate developer who believes in the perfect blend of{" "}
-              <span className="text-primary font-semibold">technology</span>,{" "}
-              <span className="text-secondary font-semibold">creativity</span>, and{" "}
-              <span className="text-accent font-semibold">innovation</span>.
-            </p>
-          </motion.div>
-
-          {/* Introduction */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="mb-24 p-8 md:p-12 rounded-3xl glass-card"
-          >
-            <h2 className="text-3xl font-black mb-6">
-              <span className="gradient-text">Hello! I&apos;m Sravani</span>
-            </h2>
-            <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
-              <p>
-                I&apos;m a full-stack and mobile developer who loves creating digital experiences that are not only functional but also beautiful and intuitive. My journey into tech started with curiosity and has evolved into a passionate pursuit of excellence.
-              </p>
-              <p>
-                Whether it&apos;s building a responsive web application with <span className="font-semibold text-foreground">React and Next.js</span>, crafting a mobile app with <span className="font-semibold text-foreground">Flutter</span>, or architecting backend systems with <span className="font-semibold text-foreground">Node.js and MongoDB</span>, I approach every project with dedication and attention to detail.
-              </p>
-              <p>
-                Beyond code, I find inspiration in classical arts, visual design, and the endless possibilities that technology offers to make the world a better place.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Passions Grid */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="mb-24"
-          >
-            <motion.h2
-              variants={itemVariants}
-              className="text-4xl font-black mb-12 text-center"
-            >
-              What Drives <span className="gradient-text">Me</span>
-            </motion.h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {passions.map((passion) => {
-                const Icon = passion.icon;
-                return (
-                  <motion.div
-                    key={passion.title}
-                    variants={itemVariants}
-                    whileHover={{ scale: 1.02, y: -5 }}
-                    className="p-8 rounded-2xl glass-card group cursor-pointer"
-                  >
-                    <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${passion.gradient} mb-6 group-hover:scale-110 transition-transform`}>
-                      <Icon className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
-                      {passion.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {passion.description}
-                    </p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Journey Timeline */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-24"
-          >
-            <motion.h2
-              variants={itemVariants}
-              className="text-4xl font-black mb-12 text-center"
-            >
-              My <span className="gradient-text">Journey</span>
-            </motion.h2>
-            
-            <div className="space-y-6">
-              {journey.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={item.title}
-                    variants={itemVariants}
-                    whileHover={{ x: 10 }}
-                    className="flex gap-6 p-6 rounded-2xl glass-card group cursor-pointer"
-                  >
-                    <div className="flex-shrink-0">
-                      <div className="p-4 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                        <Icon className="w-8 h-8 text-primary" />
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between mb-2">
-                        <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
-                          {item.title}
-                        </h3>
-                        <span className="text-sm font-bold text-primary px-3 py-1 bg-primary/10 rounded-full">
-                          {item.year}
-                        </span>
-                      </div>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Call to Action */}
+      <main className="flex-1 px-4 md:px-6 pt-20 pb-3 overflow-hidden flex items-center">
+        <div className="max-w-7xl mx-auto w-full">
+          {/* Header with floating badge */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="text-center p-12 rounded-3xl bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 border border-primary/20"
+            className="mb-2"
           >
-            <h2 className="text-3xl font-black mb-4">
-              Let&apos;s <span className="gradient-text">Collaborate</span>
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              I&apos;m always excited to work on innovative projects and collaborate with creative minds. Let&apos;s build something amazing together!
-            </p>
-            <motion.a
-              href="mailto:contact@example.com"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-block px-10 py-4 bg-primary text-white font-black rounded-full hover:shadow-lg shadow-primary/20 transition-all"
-            >
-              Get In Touch
-            </motion.a>
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full mb-2">
+              <Sparkles className="w-4 h-4 text-primary" />
+              <span className="text-sm font-bold text-primary">ABOUT ME</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-black leading-tight">
+              Hello! I&apos;m <span className="gradient-text">Sravani</span>
+            </h1>
           </motion.div>
+
+          {/* Bento Grid Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {/* Large Profile Card - Spans 2 columns */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="md:col-span-2 md:row-span-2 rounded-3xl glass-card p-4 md:p-4 relative overflow-hidden group"
+            >
+              <div className="absolute top-0 right-0 w-28 h-28 bg-primary/5 rounded-bl-[80px]" />
+              
+              <div className="flex flex-col md:flex-row gap-4 relative z-10 h-full">
+                <div className="flex-shrink-0 flex items-center justify-center md:justify-start">
+                  <div className="w-52 h-52 rounded-2xl overflow-hidden border-2 border-primary/20 group-hover:border-primary/40 transition-colors shadow-lg">
+                    <Image
+                      src="/profile.png"
+                      alt="Penumajji Sravani"
+                      width={208}
+                      height={208}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      style={{ objectPosition: 'center top' }}
+                      priority
+                    />
+                  </div>
+                </div>
+                
+                <div className="flex-1 flex flex-col justify-center">
+                  <h2 className="text-2xl md:text-3xl font-black mb-2 leading-tight">Full-Stack & Mobile Developer</h2>
+                  <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-3">
+                    A passionate developer who loves creating digital experiences that are both 
+                    functional and beautiful. My journey into tech started with curiosity and has 
+                    evolved into a dedicated pursuit of excellence.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="rounded-lg bg-secondary px-4 py-1.5 text-sm font-bold text-foreground">
+                      MERN Stack
+                    </span>
+                    <span className="rounded-lg bg-secondary px-4 py-1.5 text-sm font-bold text-foreground">
+                      Flutter
+                    </span>
+                    <span className="rounded-lg bg-secondary px-4 py-1.5 text-sm font-bold text-foreground">
+                      UI/UX Design
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Education Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="rounded-3xl glass-card p-3 md:p-4 border-2 border-primary/10 hover:border-primary/30 transition-all flex flex-col justify-center"
+            >
+              <div className="p-2 rounded-xl bg-primary/10 w-fit mb-2">
+                <GraduationCap className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="text-lg md:text-xl font-black mb-1.5">Education</h3>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                Pursuing degree with focus on software development and mobile technologies.
+              </p>
+            </motion.div>
+
+            {/* Passion Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="rounded-3xl glass-card p-3 md:p-4 border-2 border-primary/10 hover:border-primary/30 transition-all flex flex-col justify-center"
+            >
+              <div className="p-2 rounded-xl bg-primary/10 w-fit mb-2">
+                <Heart className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="text-lg md:text-xl font-black mb-1.5">Passion</h3>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                Problem-solving and creating user-friendly interfaces that make an impact.
+              </p>
+            </motion.div>
+
+            {/* Stats Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="md:col-span-2 rounded-3xl glass-card p-3 md:p-4 flex flex-col justify-center"
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <Target className="w-5 h-5 text-primary" />
+                <h3 className="text-lg md:text-xl font-black">Quick Stats</h3>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div className="text-center">
+                  <div className="text-3xl md:text-4xl font-black gradient-text mb-1">5+</div>
+                  <div className="text-sm md:text-base text-muted-foreground font-semibold">Projects</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl md:text-4xl font-black gradient-text mb-1">3</div>
+                  <div className="text-sm md:text-base text-muted-foreground font-semibold">Hackathons</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl md:text-4xl font-black gradient-text mb-1">10+</div>
+                  <div className="text-sm md:text-base text-muted-foreground font-semibold">Technologies</div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Tech Stack Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="rounded-3xl glass-card p-3 md:p-4 border-2 border-primary/10 hover:border-primary/30 transition-all flex flex-col justify-center"
+            >
+              <div className="p-2 rounded-xl bg-primary/10 w-fit mb-2">
+                <Code2 className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="text-lg md:text-xl font-black mb-1.5">Tech Stack</h3>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                Specialized in building full-stack applications and cross-platform mobile apps.
+              </p>
+            </motion.div>
+          </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
